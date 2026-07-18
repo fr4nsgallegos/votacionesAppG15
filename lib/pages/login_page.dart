@@ -11,6 +11,9 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     bool _isLoading = false;
@@ -39,18 +42,40 @@ class _LoginPageState extends State<LoginPage> {
 
     return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                _isLoading ? null : _signInWithGoogle();
-              },
-              child: Text(
-                _isLoading ? "Ingresando....." : "Iniciar con google",
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextField(
+                controller: emailController,
+                decoration: InputDecoration(labelText: "Correo"),
               ),
-            ),
-          ],
+              TextField(
+                controller: passwordController,
+                decoration: InputDecoration(labelText: "Contraseña"),
+              ),
+              SizedBox(height: 32),
+              ElevatedButton(
+                onPressed: () {
+                  AuthService.instance.registerWithEmailAndPassword(
+                    emailController.text,
+                    passwordController.text,
+                    context,
+                  );
+                },
+                child: Text("Crear cuenta"),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  _isLoading ? null : _signInWithGoogle();
+                },
+                child: Text(
+                  _isLoading ? "Ingresando....." : "Iniciar con google",
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

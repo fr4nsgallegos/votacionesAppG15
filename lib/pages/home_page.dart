@@ -7,6 +7,12 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text(user.displayName.toString())));
+    return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: Icon(Icons.logout),
+      ),
+      body: Center(child: Text(user.displayName.toString())),
+    );
   }
 }
