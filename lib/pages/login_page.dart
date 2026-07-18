@@ -68,6 +68,16 @@ class _LoginPageState extends State<LoginPage> {
               ),
               ElevatedButton(
                 onPressed: () {
+                  AuthService.instance.loginWithEmailAndPassword(
+                    emailController.text,
+                    passwordController.text,
+                    context,
+                  );
+                },
+                child: Text("Iniciar sesión"),
+              ),
+              ElevatedButton(
+                onPressed: () {
                   _isLoading ? null : _signInWithGoogle();
                 },
                 child: Text(

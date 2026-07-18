@@ -86,4 +86,23 @@ class AuthService {
       print("error: $e");
     }
   }
+
+  Future<User?> loginWithEmailAndPassword(
+    String email,
+    String password,
+    BuildContext context,
+  ) async {
+    try {
+      UserCredential userCredential = await _firebaseAuth
+          .signInWithEmailAndPassword(email: email, password: password);
+      return userCredential.user;
+    } on FirebaseAuthException catch (e) {
+      print("Error en firebase ${e.message}");
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
+    } catch (e) {
+      print("error: $e");
+    }
+  }
 }
